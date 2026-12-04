@@ -18,12 +18,13 @@ export default function FlipCard({
   return (
     <div className="group/flip h-full [perspective:1200px]">
       <div
-        className={`relative ${className} transition-transform duration-700 ease-[cubic-bezier(.2,.7,.2,1)] [transform-style:preserve-3d] ${
+        className={`relative grid ${className} transition-transform duration-700 ease-[cubic-bezier(.2,.7,.2,1)] [transform-style:preserve-3d] ${
           flipped ? '[transform:rotateY(180deg)]' : 'group-hover/flip:[transform:rotateY(180deg)]'
         }`}
       >
-        <div className="absolute inset-0 [backface-visibility:hidden]">{front}</div>
-        <div className="absolute inset-0 [transform:rotateY(180deg)] [backface-visibility:hidden]">{back}</div>
+        {/* Both sides share one grid cell, so the card grows to fit whichever side is taller (e.g. on small phones) */}
+        <div className="[grid-area:1/1] [backface-visibility:hidden]">{front}</div>
+        <div className="[grid-area:1/1] [transform:rotateY(180deg)] [backface-visibility:hidden]">{back}</div>
       </div>
       <button
         type="button"

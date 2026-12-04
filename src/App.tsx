@@ -1,3 +1,4 @@
+import { Analytics as VercelAnalytics } from '@vercel/analytics/react'
 import CursorLabel from './components/CursorLabel'
 import Footer from './components/Footer'
 import Navbar from './components/Navbar'
@@ -6,6 +7,7 @@ import { useParallax, useScrollReveal } from './lib/hooks'
 import { RouterProvider, useRouter } from './lib/router'
 import CaseStudyPage from './pages/CaseStudyPage'
 import StadiumCaseStudy from './pages/StadiumCaseStudy'
+import Analytics from './pages/Analytics'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
 
@@ -16,7 +18,9 @@ function Page() {
   useScrollReveal(cleanPath)
   useParallax(cleanPath)
 
-  if (cleanPath === '/') return <Home />
+  // Personal links like /hi/samuel show the normal home page. The address shows up in
+  // Vercel Analytics, so you can see when someone you sent a personal link opened it.
+  if (cleanPath === '/' || /^\/hi\/[\w-]+$/.test(cleanPath)) return <Home />
 
   const match = cleanPath.match(/^\/work\/([\w-]+)$/)
   const study = match ? findCaseStudy(match[1]) : undefined
@@ -26,10 +30,12 @@ function Page() {
   return <NotFound />
 }
 
-export default function App() {
+// Your private dashboard gets the whole screen, without the site's navigation
+function Shell() {
+  const { path } = useRouter()
+  if (path.replace(/\/+$/, '') === '/analytics') return <Analytics />
   return (
-    <RouterProvider>
-      <div id="top" />
+    <>
       <a
         href="#main"
         className="label sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[70] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
@@ -42,6 +48,20 @@ export default function App() {
       </main>
       <Footer />
       <CursorLabel />
+    </>
+  )
+}
+
+export default function App() {
+  return (
+    <RouterProvider>
+      <div id="top" />
+      <Shell />
+      {/* Vercel Web Analytics: counts visits on the live site (not in npm run dev).
+          Your own visits to /analytics are left out. */}
+      <VercelAnalytics
+        beforeSend={(event: { url: string }) => (new URL(event.url).pathname.startsWith('/analytics') ? null : event)}
+      />
     </RouterProvider>
   )
 }

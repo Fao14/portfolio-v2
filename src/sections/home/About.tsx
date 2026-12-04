@@ -110,11 +110,11 @@ export default function About() {
             <li key={cert.title} className="reveal" style={delay(i * 150)}>
               <FlipCard
                 label={cert.title}
-                className="aspect-[1287/910]"
+                className="sm:aspect-[1287/910]"
                 front={
                   cert.image ? (
                     <figure className="relative h-full overflow-hidden rounded-2xl border border-line bg-white shadow-xl shadow-burgundy/10">
-                      <img src={cert.image} alt={`${cert.title} certificate, ${cert.issuer}`} className="h-full w-full object-cover" />
+                      <img src={cert.image} alt={`${cert.title} certificate, ${cert.issuer}`} className="block w-full sm:h-full sm:object-cover" />
                       <figcaption className="label absolute bottom-3 left-3 rounded-full bg-ink/85 px-3 py-1.5 text-[10px] text-paper backdrop-blur">
                         {cert.issuer} · {cert.date}
                       </figcaption>
