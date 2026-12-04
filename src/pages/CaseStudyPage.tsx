@@ -29,7 +29,7 @@ export default function CaseStudyPage({ study }: { study: CaseStudy }) {
     '--accent': study.theme.accent,
     '--soft': study.theme.soft,
     '--dark': study.theme.dark,
-    '--accent-text': '#8a5a00',
+    '--accent-text': study.theme.accentText ?? '#8a5a00',
   } as CSSProperties
 
   return (
@@ -75,7 +75,13 @@ export default function CaseStudyPage({ study }: { study: CaseStudy }) {
 
       {/* Hero image */}
       <div className="mx-auto mt-16 w-full max-w-[1400px] px-5 sm:px-8 lg:px-12">
-        <div className="reveal-mask overflow-hidden rounded-sm bg-[var(--accent)]">
+        <div
+          className={`reveal-mask overflow-hidden rounded-sm ${
+            study.theme.heroDark
+              ? 'bg-[var(--dark)] bg-[radial-gradient(ellipse_at_50%_110%,color-mix(in_srgb,var(--accent)_35%,transparent),transparent_60%)]'
+              : 'bg-[var(--accent)]'
+          }`}
+        >
           <div className={`overflow-hidden p-[5%] ${study.previewPages ? '' : 'aspect-[16/10] md:aspect-[16/8]'}`}>
             {study.previewPages ? (
               <div className="mx-auto max-w-4xl">

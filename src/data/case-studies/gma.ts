@@ -214,5 +214,5 @@ export const gma: CaseStudy = {
       'Next, I would add a booking form that lets visitors choose a division and a service, so GMA receives better-qualified enquiries.',
   },
 
-  next: { name: 'Pedni Honey', slug: 'pedni-honey', available: true },
+  next: { name: 'Afritech Sports', slug: 'afritech', available: true },
 }

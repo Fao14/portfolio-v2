@@ -22,7 +22,9 @@ export type CaseStudy = {
   heroImage: Image
   // Optional: screenshots, top to bottom, played as a moving preview in the hero instead of the still image
   previewPages?: string[]
-  theme: { accent: string; soft: string; dark: string }
+  // accentText: a darker shade of the accent for small text on light backgrounds
+  // heroDark: show the hero screenshot on the dark colour with an accent glow, instead of on the accent
+  theme: { accent: string; soft: string; dark: string; accentText?: string; heroDark?: boolean }
   // Optional page design: 'stadium' = the sporty layout (otherwise the standard case study layout)
   layout?: 'stadium'
 

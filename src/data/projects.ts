@@ -58,11 +58,10 @@ export const projects: ProjectSummary[] = [
   {
     slug: 'afritech',
     name: 'Afritech Sports',
-    category: 'UI/UX Design',
-    // CONFIRM: design only, or design and build?
-    role: 'UI/UX Designer',
+    category: 'UI/UX Design · Front-end',
+    role: 'UI/UX Designer & Front-end Developer',
     year: '2025',
-    status: 'Live',
+    status: 'Completed',
     problem:
       'An organisation working across sport, technology and innovation needed its mission and initiatives told clearly to very different audiences.',
     image: '/images/afritech-hero.jpg',
@@ -70,6 +69,6 @@ export const projects: ProjectSummary[] = [
     tint: '#121212',
     textColor: '#FFF9F7',
     accent: '#C8F135',
-    hasCaseStudy: false,
+    hasCaseStudy: true,
   },
 ]
