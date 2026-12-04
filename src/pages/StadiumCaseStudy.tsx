@@ -9,7 +9,7 @@ import type { CaseStudy, Image, Placeholder } from '../data/case-studies/types'
 import { prefersReducedMotion, usePageMeta, useScrollProgress } from '../lib/hooks'
 import { delay } from '../lib/motion'
 import { Link } from '../lib/router'
-import { EvidenceTag, PlaceholderScreen, Screen, StatusChip } from '../sections/case-study/parts'
+import { PlaceholderScreen, Screen, StatusChip } from '../sections/case-study/parts'
 import { FlowSteps, useInView } from '../sections/case-study/motion'
 import { NextProject } from './CaseStudyPage'
 
@@ -339,12 +339,7 @@ function Challenge({ study }: { study: CaseStudy }) {
   const { challenge } = study
   return (
     <div>
-      <div className="flex flex-wrap items-center gap-3">
-        <span className="label rounded-full border border-[#FAFAF8]/25 px-3 py-1.5 text-[#FAFAF8]/80">
-          {challenge.evidence === 'confirmed' ? 'Confirmed by the client' : 'Design assumption'}
-        </span>
-      </div>
-      <p className="reveal mt-8 max-w-5xl font-serif text-[clamp(2.4rem,5vw,4.6rem)] leading-[1] tracking-tight">“{challenge.statement}”</p>
+      <p className="reveal max-w-5xl font-serif text-[clamp(2.4rem,5vw,4.6rem)] leading-[1] tracking-tight">“{challenge.statement}”</p>
       <p className="reveal mt-8 max-w-2xl text-lg leading-relaxed text-[#FAFAF8]/70" style={delay(100)}>
         {challenge.context}
       </p>
@@ -370,14 +365,9 @@ function Players({ study }: { study: CaseStudy }) {
   const poses = ['podium', 'footballer', 'basketball'] as const
   return (
     <div>
-      <div className="reveal flex flex-wrap items-center gap-x-6 gap-y-2 rounded-sm bg-[var(--soft)] px-5 py-4 text-sm">
-        <span className="label text-grey">Key</span>
-        <span className="flex items-center gap-2"><EvidenceTag evidence="confirmed" /> from the client</span>
-        <span className="flex items-center gap-2"><EvidenceTag evidence="assumption" /> a design assumption, not yet tested</span>
-        <span className="label ml-auto hidden text-grey md:block">Hover a card to flip it</span>
-      </div>
+      <p className="reveal label hidden text-grey md:block">Hover a card to flip it</p>
 
-      <div className="mt-10 grid gap-8 md:grid-cols-2">
+      <div className="mt-6 grid gap-8 md:grid-cols-2">
         {study.users.map((user, i) => (
           <div key={user.name} className="reveal" style={delay(i * 120)}>
             <FlipCard
@@ -411,7 +401,7 @@ function Players({ study }: { study: CaseStudy }) {
                       <ul className="mt-2 space-y-2">
                         {items.map((item) => (
                           <li key={item.text} className="text-sm leading-relaxed">
-                            {item.text} <EvidenceTag evidence={item.evidence} />
+                            {item.text}
                           </li>
                         ))}
                       </ul>
@@ -450,14 +440,9 @@ function Playbook({ study }: { study: CaseStudy }) {
                         <Plus className="size-4" />
                       </span>
                     </summary>
-                    <div className="grid gap-4 pb-8 sm:grid-cols-[1fr_auto] sm:items-start sm:pl-21">
-                      <div>
-                        <p className="label text-[#FAFAF8]/50">Design answer · {item.feature}</p>
-                        <p className="mt-2 text-lg leading-relaxed">{item.answer}</p>
-                      </div>
-                      <span className="rounded-full bg-[#FAFAF8] px-1 py-0.5">
-                        <StatusChip status={item.status} />
-                      </span>
+                    <div className="pb-8 sm:pl-21">
+                      <p className="label text-[#FAFAF8]/50">Design answer · {item.feature}</p>
+                      <p className="mt-2 text-lg leading-relaxed">{item.answer}</p>
                     </div>
                   </details>
                 </li>

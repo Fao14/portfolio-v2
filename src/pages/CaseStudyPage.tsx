@@ -8,7 +8,6 @@ import { useActiveSection, usePageMeta, useScrollProgress } from '../lib/hooks'
 import { delay } from '../lib/motion'
 import { Link } from '../lib/router'
 import {
-  EvidenceTag,
   PlaceholderScreen,
   Screen,
   Section,
@@ -190,9 +189,6 @@ function Challenge({ study }: { study: CaseStudy }) {
       <div className="relative">
         <div className="reveal flex flex-wrap items-center gap-4">
           <p className="label text-[var(--accent)]">02 — The challenge</p>
-          <span className="label rounded-full border border-paper/30 px-2.5 py-1 text-[10px] text-paper/80">
-            {challenge.evidence === 'confirmed' ? 'Confirmed by the client' : 'Design assumption'}
-          </span>
         </div>
         <div className="mt-8 grid items-center gap-12 xl:grid-cols-12">
           <div className={challenge.visual ? 'xl:col-span-7' : 'xl:col-span-10'}>
@@ -237,15 +233,7 @@ function Challenge({ study }: { study: CaseStudy }) {
 function Users({ study }: { study: CaseStudy }) {
   return (
     <Section id="users" number="03" title={<>Who are we <em>designing for?</em></>}>
-      <div className="reveal flex flex-wrap items-center gap-6 rounded-sm bg-[var(--soft)] px-5 py-4">
-        <p className="label text-grey">Key</p>
-        <EvidenceTag evidence="confirmed" />
-        <span className="text-sm text-grey">from the client or the business's real situation</span>
-        <EvidenceTag evidence="assumption" />
-        <span className="text-sm text-grey">a design assumption, not yet tested</span>
-      </div>
-
-      <div className="mt-10 border-t border-line">
+      <div className="border-t border-line">
         {study.users.map((user, i) => (
           <div key={user.name} className="reveal grid gap-8 border-b border-line py-10 lg:grid-cols-12" style={delay(i * 80)}>
             <div className="lg:col-span-4">
@@ -267,9 +255,6 @@ function Users({ study }: { study: CaseStudy }) {
                     {items.map((item) => (
                       <li key={item.text}>
                         <p className="leading-snug">{item.text}</p>
-                        <div className="mt-1.5">
-                          <EvidenceTag evidence={item.evidence} />
-                        </div>
                       </li>
                     ))}
                   </ul>
@@ -304,12 +289,9 @@ function Stories({ study }: { study: CaseStudy }) {
                       <span className="flex-1 font-serif text-2xl leading-snug sm:text-[1.7rem]">{item.story}</span>
                       <span className="label mt-2 hidden shrink-0 text-grey sm:block">{item.feature}</span>
                     </summary>
-                    <div className="grid gap-4 pb-8 pl-13 sm:grid-cols-[1fr_auto] sm:items-start">
-                      <div>
-                        <p className="label text-grey">Design answer · {item.feature}</p>
-                        <p className="mt-2 text-lg leading-relaxed">{item.answer}</p>
-                      </div>
-                      <StatusChip status={item.status} />
+                    <div className="pb-8 pl-13">
+                      <p className="label text-grey">Design answer · {item.feature}</p>
+                      <p className="mt-2 text-lg leading-relaxed">{item.answer}</p>
                     </div>
                   </details>
                 </li>
@@ -420,7 +402,7 @@ function Outcome({ study }: { study: CaseStudy }) {
                 style={delay(i * 50)}
               >
                 <span>{feature.name}</span>
-                <StatusChip status={feature.status} />
+                {feature.status !== 'built' && <StatusChip status={feature.status} />}
               </li>
             ))}
           </ul>

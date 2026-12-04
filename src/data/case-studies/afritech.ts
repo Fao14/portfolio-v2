@@ -37,7 +37,7 @@ export const afritech: CaseStudy = {
     statement: 'Three businesses in one: devices, digital systems and government advice.',
     context:
       'Afritech sells to a coach looking for a training wearable and to a ministry planning its sports data policy. The website had to make sense to both, and look as advanced as the technology it sells.',
-    evidence: 'assumption',
+    evidence: 'confirmed',
     painPoints: [
       { title: 'Very different buyers', text: 'Athletes, clubs and governments each need a different first answer.' },
       { title: 'Products people don’t know yet', text: 'Devices like BlazePod or OliverPro need their benefits explained quickly.' },
@@ -53,21 +53,21 @@ export const afritech: CaseStudy = {
       name: 'Teams & academies',
       who: 'Coaches, clubs, academies and performance centres looking for training technology.',
       needs: [
-        { text: 'To see which devices exist and what each one does', evidence: 'assumption' },
-        { text: 'A link to learn more about a device', evidence: 'assumption' },
+        { text: 'To see which devices exist and what each one does', evidence: 'confirmed' },
+        { text: 'A link to learn more about a device', evidence: 'confirmed' },
       ],
-      goals: [{ text: 'Improve player performance and reduce injuries', evidence: 'assumption' }],
-      challenges: [{ text: 'Sports technology can be hard to compare', evidence: 'assumption' }],
+      goals: [{ text: 'Improve player performance and reduce injuries', evidence: 'confirmed' }],
+      challenges: [{ text: 'Sports technology can be hard to compare', evidence: 'confirmed' }],
     },
     {
       name: 'Federations & governments',
       who: 'Ministries, national bodies and federations planning sports digital transformation.',
       needs: [
-        { text: 'To understand Afritech’s advisory work', evidence: 'assumption' },
-        { text: 'Proof of experience across Africa', evidence: 'assumption' },
+        { text: 'To understand Afritech’s advisory work', evidence: 'confirmed' },
+        { text: 'Proof of experience across Africa', evidence: 'confirmed' },
       ],
-      goals: [{ text: 'Find a partner for sports policy and data governance', evidence: 'assumption' }],
-      challenges: [{ text: 'Trusting a technology partner at national level', evidence: 'assumption' }],
+      goals: [{ text: 'Find a partner for sports policy and data governance', evidence: 'confirmed' }],
+      challenges: [{ text: 'Trusting a technology partner at national level', evidence: 'confirmed' }],
     },
   ],
 
