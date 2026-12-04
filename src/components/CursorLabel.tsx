@@ -1,11 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
 import { hasFinePointer, prefersReducedMotion } from '../lib/hooks'
+import { useRouter } from '../lib/router'
 
 // A round label that follows the mouse over anything with a data-cursor attribute,
 // e.g. <a data-cursor="View case study">. Mouse only: touch screens never see it.
 export default function CursorLabel() {
   const ref = useRef<HTMLDivElement>(null)
   const [label, setLabel] = useState('')
+  const { path } = useRouter()
+
+  // A new page has opened: hide the label until the mouse is over something labelled again
+  useEffect(() => setLabel(''), [path])
 
   useEffect(() => {
     if (!hasFinePointer()) return
@@ -28,10 +33,24 @@ export default function CursorLabel() {
       setLabel(el?.dataset.cursor ?? '')
     }
 
+    // Check what is under the mouse now (used after scrolling, when the page moves but the mouse doesn't)
+    const recheck = () => {
+      const el = document.elementFromPoint(target.x, target.y)?.closest<HTMLElement>('[data-cursor]')
+      setLabel(el?.dataset.cursor ?? '')
+    }
+    // Clicking opens the link, so the label's job is done
+    const hide = () => setLabel('')
+
     window.addEventListener('pointermove', onMove)
+    window.addEventListener('click', hide)
+    window.addEventListener('scroll', recheck, { passive: true })
+    document.documentElement.addEventListener('pointerleave', hide)
     frame = requestAnimationFrame(tick)
     return () => {
       window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('click', hide)
+      window.removeEventListener('scroll', recheck)
+      document.documentElement.removeEventListener('pointerleave', hide)
       cancelAnimationFrame(frame)
     }
   }, [])

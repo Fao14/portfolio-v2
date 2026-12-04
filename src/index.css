@@ -157,11 +157,11 @@
     repeating-linear-gradient(90deg, transparent 0 calc(12.5% - 2px), rgba(250, 250, 248, 0.55) calc(12.5% - 2px) 12.5%),
     repeating-linear-gradient(180deg, transparent 0 70px, rgba(208, 178, 48, 0.45) 70px 74px);
   animation: track-roll 1.4s linear infinite;
-  mask-image: linear-gradient(to top, black 30%, transparent);
+  will-change: transform;
 }
 
 @keyframes track-roll {
-  to { background-position: 0 0, 0 74px; }
+  to { transform: translate3d(0, 74px, 0); }
 }
 
 .athlete-run { animation: athlete-bob 0.9s ease-in-out infinite; }

@@ -1,10 +1,11 @@
 import type { CSSProperties } from 'react'
 import { ArrowLeft, ArrowUpRight, Plus } from '../components/Icons'
 import Magnetic from '../components/Magnetic'
+import ReadingProgress from '../components/ReadingProgress'
 import SitePreview from '../components/SitePreview'
 import SplitText from '../components/SplitText'
 import type { CaseStudy, Image, Placeholder } from '../data/case-studies/types'
-import { useActiveSection, usePageMeta, useScrollProgress } from '../lib/hooks'
+import { useActiveSection, usePageMeta } from '../lib/hooks'
 import { delay } from '../lib/motion'
 import { Link } from '../lib/router'
 import {
@@ -21,7 +22,6 @@ const sectionIds = Object.keys(sectionNames)
 
 export default function CaseStudyPage({ study }: { study: CaseStudy }) {
   usePageMeta(`${study.name} case study | Faith Ouma`, study.intro)
-  const progress = useScrollProgress()
   const active = useActiveSection(sectionIds)
 
   const theme = {
@@ -34,7 +34,7 @@ export default function CaseStudyPage({ study }: { study: CaseStudy }) {
   return (
     <article style={theme}>
       {/* Reading progress */}
-      <div className="fixed inset-x-0 top-0 z-[60] h-1 origin-left bg-[var(--accent)]" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
+      <ReadingProgress />
 
       {/* Header */}
       <header className="mx-auto w-full max-w-[1400px] px-5 pt-28 sm:px-8 md:pt-36 lg:px-12">

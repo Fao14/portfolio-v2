@@ -3,10 +3,11 @@ import AthleteArt from '../components/AthleteArt'
 import FlipCard from '../components/FlipCard'
 import { ArrowLeft, ArrowUpRight, Plus } from '../components/Icons'
 import Magnetic from '../components/Magnetic'
+import ReadingProgress from '../components/ReadingProgress'
 import SitePreview from '../components/SitePreview'
 import SplitText from '../components/SplitText'
 import type { CaseStudy, Image, Placeholder } from '../data/case-studies/types'
-import { prefersReducedMotion, usePageMeta, useScrollProgress } from '../lib/hooks'
+import { prefersReducedMotion, usePageMeta } from '../lib/hooks'
 import { delay } from '../lib/motion'
 import { Link } from '../lib/router'
 import { PlaceholderScreen, Screen, StatusChip } from '../sections/case-study/parts'
@@ -21,7 +22,6 @@ const IVORY = 'bg-[#FAFAF8] text-ink'
 
 export default function StadiumCaseStudy({ study }: { study: CaseStudy }) {
   usePageMeta(`${study.name} case study | Faith Ouma`, study.intro)
-  const progress = useScrollProgress()
 
   const theme = {
     '--accent': study.theme.accent,
@@ -32,7 +32,7 @@ export default function StadiumCaseStudy({ study }: { study: CaseStudy }) {
 
   return (
     <article style={theme}>
-      <div className="fixed inset-x-0 top-0 z-[60] h-1 origin-left bg-[var(--accent)]" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
+      <ReadingProgress />
 
       <Hero study={study} />
 
@@ -86,7 +86,9 @@ function Hero({ study }: { study: CaseStudy }) {
 
       {/* Running track in perspective */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[34%] overflow-hidden [perspective:500px]" aria-hidden="true">
-        <div className="track-floor absolute -inset-x-1/2 bottom-[-40%] top-0 origin-bottom [transform:rotateX(64deg)]" />
+        <div className="absolute -inset-x-1/2 bottom-[-40%] top-0 origin-bottom overflow-hidden [transform:rotateX(64deg)] [mask-image:linear-gradient(to_top,black_30%,transparent)]">
+          <div className="track-floor absolute inset-x-0 -top-[74px] bottom-0" />
+        </div>
       </div>
 
       <div className="relative mx-auto grid min-h-[100svh] w-full max-w-[1400px] items-center gap-10 px-5 pb-40 pt-32 sm:px-8 lg:grid-cols-12 lg:px-12">
@@ -207,19 +209,24 @@ function Scoreboard({ study }: { study: CaseStudy }) {
   )
 }
 
-// How far the reader has scrolled through an element, from 0 to 1
-function useSectionProgress<T extends HTMLElement>() {
-  const ref = useRef<T>(null)
-  const [progress, setProgress] = useState(0)
+// Moves a runner along its lane as the reader scrolls through the section.
+// It moves the runner directly (no React re-render on every scroll), so scrolling stays smooth.
+function useLaneRunner<T extends HTMLElement>() {
+  const section = useRef<T>(null)
+  const runner = useRef<HTMLImageElement>(null)
   useEffect(() => {
     let frame = 0
     const update = () => {
       frame = 0
-      const el = ref.current
-      if (!el) return
+      const el = section.current
+      const img = runner.current
+      if (!el || !img?.parentElement) return
       const rect = el.getBoundingClientRect()
+      if (rect.bottom < -200 || rect.top > window.innerHeight + 200) return
       const total = rect.height + window.innerHeight * 0.4
-      setProgress(Math.min(Math.max((window.innerHeight * 0.8 - rect.top) / total, 0), 1))
+      const progress = Math.min(Math.max((window.innerHeight * 0.8 - rect.top) / total, 0), 1)
+      const distance = img.parentElement.clientWidth - img.offsetWidth
+      img.style.transform = `translate3d(${(progress * distance).toFixed(1)}px, 0, 0)`
     }
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update)
@@ -233,7 +240,7 @@ function useSectionProgress<T extends HTMLElement>() {
       cancelAnimationFrame(frame)
     }
   }, [])
-  return [ref, progress] as const
+  return [section, runner] as const
 }
 
 // One part of the story, styled as a lane: a small runner moves along the lane as you read
@@ -250,7 +257,7 @@ function Lane({
   tone: 'navy' | 'ivory'
   children: ReactNode
 }) {
-  const [ref, progress] = useSectionProgress<HTMLElement>()
+  const [ref, runner] = useLaneRunner<HTMLElement>()
   const dark = tone === 'navy'
   return (
     <section ref={ref} className={`${dark ? NAVY : IVORY} px-5 py-24 sm:px-8 md:py-32 lg:px-12`} aria-labelledby={`lane-${number}`}>
@@ -280,8 +287,8 @@ function Lane({
           <img
             src={dark ? '/images/gma-mark-light.png' : '/images/gma-mark.png'}
             alt=""
-            className="absolute top-0 h-10 w-[52px]"
-            style={{ left: `calc(${progress} * (100% - 52px))` }}
+            ref={runner}
+            className="absolute top-0 left-0 h-10 w-[52px] will-change-transform"
           />
           <span className={`label absolute -top-1 right-0 ${dark ? 'text-[#FAFAF8]/40' : 'text-ink/40'}`}>Finish</span>
         </div>

@@ -2,6 +2,7 @@ import {
   createContext,
   useContext,
   useEffect,
+  useLayoutEffect,
   useState,
   type AnchorHTMLAttributes,
   type MouseEvent,
@@ -32,11 +33,12 @@ export function RouterProvider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener('popstate', onPopState)
   }, [])
 
-  // After a page change, jump to the hash if there is one, otherwise to the top
-  useEffect(() => {
+  // After a page change, jump to the hash if there is one, otherwise straight to the top.
+  // useLayoutEffect + 'instant' means the new page opens at the top, without gliding past its content.
+  useLayoutEffect(() => {
     const hash = window.location.hash.slice(1)
     if (hash) requestAnimationFrame(() => scrollToHash(hash))
-    else window.scrollTo({ top: 0 })
+    else window.scrollTo({ top: 0, behavior: 'instant' })
   }, [path])
 
   const navigate = (to: string) => {
