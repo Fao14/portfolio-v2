@@ -60,7 +60,7 @@ export default function App() {
       {/* Vercel Web Analytics: counts visits on the live site (not in npm run dev).
           Your own visits to /analytics are left out. */}
       <VercelAnalytics
-        beforeSend={(event: { url: string }) => (new URL(event.url).pathname.startsWith('/analytics') ? null : event)}
+        beforeSend={(event) => (new URL(event.url).pathname.startsWith('/analytics') ? null : event)}
       />
     </RouterProvider>
   )
