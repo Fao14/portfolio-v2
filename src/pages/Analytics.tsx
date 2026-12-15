@@ -191,7 +191,7 @@ export default function Analytics() {
             </p>
           </div>
           <div className="flex gap-2" role="group" aria-label="Date range">
-            {[7, 30, 90].map((range) => (
+            {[7, 30].map((range) => (
               <button
                 key={range}
                 type="button"

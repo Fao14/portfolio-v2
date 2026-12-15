@@ -38,6 +38,11 @@ export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store')
   res.setHeader('X-Robots-Tag', 'noindex')
 
+  if (!process.env.ANALYTICS_PASSWORD) {
+    return res.status(500).json({
+      error: 'ANALYTICS_PASSWORD is not set for this deployment. Add it in Vercel → Settings → Environment Variables, then redeploy.',
+    })
+  }
   if (!passwordMatches(req.headers['x-analytics-password'])) {
     // A short pause makes guessing the password slower
     await new Promise((resolve) => setTimeout(resolve, 600))
@@ -47,7 +52,7 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: 'VERCEL_TOKEN or VERCEL_PROJECT_ID is not set in Vercel' })
   }
 
-  const days = Math.min(Math.max(parseInt(req.query.days, 10) || 30, 1), 90)
+  const days = Math.min(Math.max(parseInt(req.query.days, 10) || 30, 1), 30)
   const until = new Date()
   const since = new Date(until.getTime() - (days - 1) * 86400000)
   const range = { since: day(since), until: day(until) }
