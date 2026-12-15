@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { caseStudies } from '../data/case-studies'
+import { platformFor } from '../lib/entry-links'
 import { Link } from '../lib/router'
 
 // A private dashboard of who's visiting the portfolio. It's not linked anywhere,
@@ -160,7 +161,20 @@ export default function Analytics() {
     { visitors: 0, pageviews: 0 },
   )
   const personal = (report?.pages ?? []).filter((row) => label(row).startsWith('/hi/'))
-  const pages = (report?.pages ?? []).filter((row) => !label(row).startsWith('/hi/')).slice(0, 8)
+  // Visits through platform links like /tiktok, with /ig and /instagram added together
+  const byPlatform = new Map<string, Row>()
+  for (const row of report?.pages ?? []) {
+    const platform = platformFor(label(row))
+    if (!platform) continue
+    const sum = byPlatform.get(platform) ?? { platform, visitors: 0, pageviews: 0 }
+    sum.visitors += row.visitors
+    sum.pageviews += row.pageviews
+    byPlatform.set(platform, sum)
+  }
+  const platformRows = [...byPlatform.values()].sort((a, b) => b.visitors - a.visitors)
+  const pages = (report?.pages ?? [])
+    .filter((row) => !label(row).startsWith('/hi/') && !platformFor(label(row)))
+    .slice(0, 8)
   const peak = Math.max(1, ...(report?.daily ?? []).map((d) => d.visitors))
 
   return (
@@ -260,6 +274,13 @@ export default function Analytics() {
                 name={(row) => label(row).replace('/hi/', '')}
                 empty="None opened yet. Share links like /hi/samuel."
                 capitalize
+              />
+              <Table
+                title="Visits by platform"
+                hint="People who came through your post links, like /tiktok or /ig."
+                rows={platformRows}
+                name={(row) => String(row.platform)}
+                empty="None yet. Put faithouma.vercel.app/tiktok in your TikTok bio."
               />
               <Table title="Top pages" rows={pages} name={(row) => pageName(label(row))} empty="No page views yet." />
               <Table title="Where they came from" rows={report.referrers} name={(row) => label(row) || 'Direct or unknown'} empty="No referrers yet." />

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { profile } from '../data/profile'
 import { useActiveSection, useScrolled } from '../lib/hooks'
+import { isHomePath } from '../lib/entry-links'
 import { Link, useRouter } from '../lib/router'
 
 const links = [
@@ -14,7 +15,7 @@ export default function Navbar() {
   const { path } = useRouter()
   const [open, setOpen] = useState(false)
   const scrolled = useScrolled()
-  const onHome = path === '/'
+  const onHome = isHomePath(path)
   const active = useActiveSection(onHome ? links.map((l) => l.id) : [])
   const solid = scrolled || !onHome
 

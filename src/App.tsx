@@ -3,6 +3,7 @@ import CursorLabel from './components/CursorLabel'
 import Footer from './components/Footer'
 import Navbar from './components/Navbar'
 import { findCaseStudy } from './data/case-studies'
+import { isHomePath } from './lib/entry-links'
 import { useParallax, useScrollReveal } from './lib/hooks'
 import { RouterProvider, useRouter } from './lib/router'
 import CaseStudyPage from './pages/CaseStudyPage'
@@ -18,9 +19,9 @@ function Page() {
   useScrollReveal(cleanPath)
   useParallax(cleanPath)
 
-  // Personal links like /hi/samuel show the normal home page. The address shows up in
-  // Vercel Analytics, so you can see when someone you sent a personal link opened it.
-  if (cleanPath === '/' || /^\/hi\/[\w-]+$/.test(cleanPath)) return <Home />
+  // Personal links like /hi/samuel and platform links like /tiktok show the normal home
+  // page. The address shows up in Vercel Analytics, so the dashboard can tell them apart.
+  if (isHomePath(cleanPath)) return <Home />
 
   const match = cleanPath.match(/^\/work\/([\w-]+)$/)
   const study = match ? findCaseStudy(match[1]) : undefined
