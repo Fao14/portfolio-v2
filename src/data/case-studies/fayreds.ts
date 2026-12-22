@@ -178,6 +178,22 @@ export const fayreds: CaseStudy = {
         ],
       },
       {
+        title: 'Made for the phone',
+        text: 'Most visitors arrive from the link in Faith’s TikTok or Instagram bio, so they are on a phone. On a small screen the sections stack into one easy scroll, and the booking form comes in short parts, one question group at a time.',
+        images: [
+          {
+            src: '/images/fayreds-mobile.jpg',
+            alt: 'Three phone screens: the hero, the three services and the Out exploring photo grid',
+            caption: 'The home page on a phone.',
+          },
+          {
+            src: '/images/fayreds-mobile-booking.jpg',
+            alt: 'Three phone screens: choosing a service, part 1 of the travel form with dates and travellers, and part 2 with stay type and interests',
+            caption: 'Booking on a phone: choose a service, then fill in the form part by part.',
+          },
+        ],
+      },
+      {
         title: 'From a DM to one inbox',
         text: 'The journey now ends in one place, whichever service a visitor needs.',
         flowTitle: 'Visitor journey',
@@ -197,6 +213,7 @@ export const fayreds: CaseStudy = {
       { name: 'Awards and press', status: 'built' },
       { name: 'Book with Faith: a form for each service', status: 'built' },
       { name: 'Replies by email, with spam protection', status: 'built' },
+      { name: 'Works on phones, with the form in short parts', status: 'built' },
     ],
     stack: ['Figma', 'Next.js', 'Tailwind CSS'],
     note: 'I designed both rounds myself, then built the final site in Next.js and Tailwind CSS. It is moving to its own domain, fayredstravel.com.',
@@ -204,6 +221,7 @@ export const fayreds: CaseStudy = {
 
   showcase: [
     { src: '/images/fayreds-hero.jpg', alt: 'Fayreds Travel homepage', caption: 'Homepage' },
+    { src: '/images/fayreds-mobile.jpg', alt: 'The Fayreds Travel site on three phone screens', caption: 'On a phone', wide: true },
     { src: '/images/fayreds-awards.jpg', alt: 'Awards and press section', caption: 'Awards and press', wide: true },
     { src: '/images/fayreds-a-trips.jpg', alt: 'Concept trip ideas carousel', caption: 'From the first concept: trip ideas filmed by Faith', wide: true },
   ],
