@@ -219,7 +219,7 @@ export const fayreds: CaseStudy = {
       { name: 'Works on phones, with the form in short parts', status: 'built' },
     ],
     stack: ['Figma', 'Next.js', 'Tailwind CSS'],
-    note: 'I designed both rounds myself, then built the final site in Next.js and Tailwind CSS. It is moving to its own domain, fayredstravel.com.',
+    note: 'I designed both rounds myself, then built the final site in Next.js and Tailwind CSS. The site is complete.',
   },
 
   showcase: [

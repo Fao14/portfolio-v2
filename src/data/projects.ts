@@ -77,7 +77,7 @@ export const projects: ProjectSummary[] = [
     category: 'UI/UX Design · Front-end · Travel',
     role: 'UI/UX Designer & Developer',
     year: '2026',
-    status: 'Live',
+    status: 'Completed',
     problem:
       'A travel creator’s trip requests and brand deals were scattered across DMs, WhatsApp and email. I brought them into one booking flow.',
     image: '/images/fayreds-hero.jpg',
