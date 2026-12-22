@@ -1,4 +1,4 @@
-import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { ArrowLeft, ArrowUpRight } from '../components/Icons'
 import Magnetic from '../components/Magnetic'
 import ReadingProgress from '../components/ReadingProgress'
@@ -9,7 +9,7 @@ import { prefersReducedMotion, usePageMeta } from '../lib/hooks'
 import { delay } from '../lib/motion'
 import { Link } from '../lib/router'
 import { PlaceholderScreen, Screen } from '../sections/case-study/parts'
-import { FlowSteps } from '../sections/case-study/motion'
+import { FlowSteps, useInView } from '../sections/case-study/motion'
 import { NextProject } from './CaseStudyPage'
 
 // A travel and creator case study layout: a phone filling up with DMs, a boarding pass,
@@ -373,34 +373,159 @@ function Turbulence({ study }: { study: CaseStudy }) {
     <div>
       <p className="reveal max-w-5xl font-serif text-[clamp(2.4rem,5vw,4.6rem)] leading-[1] tracking-tight">“{challenge.statement}”</p>
 
-      <div className="mt-16 grid gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-5">
+      <div className="mt-16 grid items-center gap-14 lg:grid-cols-12">
+        <div className="order-2 lg:order-1 lg:col-span-5">
           <p className="reveal text-lg leading-relaxed text-[#F7FBFE]/70">{challenge.context}</p>
           <p className="reveal mt-10 border-l-2 border-[#FFE58A] pl-6 font-serif text-2xl leading-snug italic text-[#F7FBFE]/90" style={delay(100)}>
             {challenge.whyItMatters}
           </p>
         </div>
+        <div className="order-1 lg:order-2 lg:col-span-6 lg:col-start-7">
+          <LockScreen points={challenge.painPoints} />
+        </div>
+      </div>
+    </div>
+  )
+}
 
-        {/* The pain points, stacked like notifications on a lock screen */}
-        <div className="lg:col-span-6 lg:col-start-7">
-          <div className="reveal rounded-[2rem] bg-[#0A1A26] p-5 sm:p-7">
-            <div className="flex items-center justify-between">
-              <p className="font-serif text-5xl leading-none text-[#F7FBFE]/90">9:41</p>
-              <p className="label text-[#F7FBFE]/40">{challenge.painPoints.length} notifications</p>
+type PainPoint = CaseStudy['challenge']['painPoints'][number]
+
+const apps: Record<NonNullable<PainPoint['app']>, { name: string; tile: string; icon: ReactNode }> = {
+  tiktok: {
+    name: 'TikTok',
+    tile: 'bg-[#111111]',
+    icon: <path d="M14 4c.4 2.2 1.8 3.6 4 4v3c-1.5 0-2.8-.4-4-1.2V15a5 5 0 1 1-5-5v3a2 2 0 1 0 2 2V4z" fill="#F7FBFE" />,
+  },
+  whatsapp: {
+    name: 'WhatsApp',
+    tile: 'bg-[#25D366]',
+    icon: <path d="M12 4a8 8 0 0 0-6.9 12L4 20l4.1-1.1A8 8 0 1 0 12 4z" fill="none" stroke="#F7FBFE" strokeWidth="1.8" strokeLinejoin="round" />,
+  },
+  email: {
+    name: 'Mail',
+    tile: 'bg-[#2D8CFF]',
+    icon: (
+      <g fill="none" stroke="#F7FBFE" strokeWidth="1.8" strokeLinejoin="round">
+        <rect x="4" y="6" width="16" height="12" rx="2" />
+        <path d="m4.5 7 7.5 6 7.5-6" />
+      </g>
+    ),
+  },
+  instagram: {
+    name: 'Instagram',
+    tile: 'bg-[linear-gradient(135deg,#F9CE34,#EE2A7B,#6228D7)]',
+    icon: (
+      <g fill="none" stroke="#F7FBFE" strokeWidth="1.8">
+        <rect x="5" y="5" width="14" height="14" rx="4" />
+        <circle cx="12" cy="12" r="3.2" />
+        <circle cx="16.3" cy="7.7" r="0.6" fill="#F7FBFE" />
+      </g>
+    ),
+  },
+}
+
+const times = ['now', '2m ago', '5m ago', '12m ago', '20m ago', '34m ago']
+
+// The pain points arrive one by one as notifications on a phone's lock screen, and the phone buzzes each time
+function LockScreen({ points }: { points: PainPoint[] }) {
+  const [ref, inView] = useInView<HTMLDivElement>()
+  const phone = useRef<HTMLDivElement>(null)
+  const [count, setCount] = useState(0)
+  const [run, setRun] = useState(0)
+
+  useEffect(() => {
+    if (!inView) return
+    if (prefersReducedMotion()) {
+      setCount(points.length)
+      return
+    }
+    if (count >= points.length) return
+    const timer = window.setTimeout(() => {
+      setCount((c) => c + 1)
+      phone.current?.animate(
+        [
+          { transform: 'rotate(0deg)' },
+          { transform: 'rotate(-2deg)' },
+          { transform: 'rotate(2deg)' },
+          { transform: 'rotate(-1.5deg)' },
+          { transform: 'rotate(1deg)' },
+          { transform: 'rotate(0deg)' },
+        ],
+        { duration: 420, easing: 'ease-in-out' },
+      )
+    }, count === 0 ? 400 : 1000)
+    return () => window.clearTimeout(timer)
+  }, [inView, count, points.length, run])
+
+  const replay = () => {
+    setCount(0)
+    setRun((r) => r + 1)
+  }
+
+  // Newest on top, like a real lock screen
+  const shown = points.slice(0, count).map((point, i) => ({ point, i })).reverse()
+  const done = count >= points.length
+
+  return (
+    <div ref={ref} className="reveal mx-auto w-full max-w-[380px]">
+      <div ref={phone} className="relative origin-bottom rounded-[2.8rem] border-[8px] border-[#1E3B4F] bg-[#0A1A26] shadow-[0_40px_90px_rgba(0,0,0,0.5)]">
+        <div className="relative h-[690px] overflow-hidden rounded-[2.2rem]">
+          {/* Wallpaper: a beach at sunset */}
+          <svg className="absolute inset-0 h-full w-full" viewBox="0 0 360 690" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="360" height="600" fill="#123247" />
+            <rect y="300" width="360" height="300" fill="#1B6D9C" />
+            <circle cx="250" cy="300" r="70" fill="#FFE58A" opacity="0.9" />
+            <rect y="300" width="360" height="300" fill="#0F2433" opacity="0.55" />
+            <path d="M0 360 Q 60 345 120 360 T 240 360 T 360 360 V600 H0z" fill="#0F2433" opacity="0.6" />
+            <path d="M0 430 Q 70 412 140 430 T 280 430 T 420 430 V600 H0z" fill="#0A1A26" opacity="0.7" />
+            <g fill="#0A1A26">
+              <path d="M58 600 C 62 520 70 460 84 400 L 90 402 C 78 462 72 522 70 600z" />
+              <path d="M86 402 C 60 380 30 384 10 400 C 36 380 66 378 86 396z" />
+              <path d="M86 400 C 100 370 130 360 158 366 C 130 368 108 380 90 404z" />
+              <path d="M86 398 C 80 368 60 350 34 346 C 62 356 78 372 88 400z" />
+              <path d="M88 400 C 110 384 140 388 160 404 C 136 394 112 394 90 406z" />
+            </g>
+          </svg>
+
+          <div className="relative flex h-full flex-col px-4 pb-5 pt-10">
+            <div className="text-center">
+              <p className="text-xs font-medium text-[#F7FBFE]/80">Monday</p>
+              <p className="font-serif text-7xl leading-none text-[#F7FBFE]">9:41</p>
             </div>
-            <ul className="mt-6 space-y-3">
-              {challenge.painPoints.map((point, i) => (
-                <li key={point.title} className="reveal-pop flex gap-4 rounded-2xl bg-[#F7FBFE]/[0.07] p-4" style={delay(150 + i * 160)}>
-                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#FFE58A] font-mono text-sm font-bold text-[#0F2433]">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <div>
-                    <p className="font-medium">{point.title}</p>
-                    <p className="mt-1 text-sm leading-relaxed text-[#F7FBFE]/65">{point.text}</p>
-                  </div>
-                </li>
-              ))}
+
+            <ul className="mt-6 space-y-2.5">
+              {shown.map(({ point, i }) => {
+                const app = apps[point.app ?? 'email']
+                return (
+                  <li key={`${run}-${point.title}`} className="notif-in rounded-2xl bg-[#F7FBFE]/80 p-3 text-[#0F2433] backdrop-blur-md">
+                    <div className="flex items-center gap-2">
+                      <span className={`grid size-6 place-items-center rounded-md ${app.tile}`}>
+                        <svg viewBox="0 0 24 24" className="size-4" aria-hidden="true">
+                          {app.icon}
+                        </svg>
+                      </span>
+                      <span className="text-[11px] font-semibold uppercase tracking-wide text-[#0F2433]/60">{app.name}</span>
+                      <span className="ml-auto text-[11px] text-[#0F2433]/50">{times[count - 1 - i] ?? 'earlier'}</span>
+                    </div>
+                    <p className="mt-1.5 text-sm font-semibold leading-snug">{point.title}</p>
+                    <p className="mt-0.5 text-[13px] leading-snug text-[#0F2433]/70">{point.text}</p>
+                  </li>
+                )
+              })}
             </ul>
+
+            <div className="mt-auto flex items-center justify-between">
+              <span className={`rounded-full bg-[#0A1A26]/60 px-3 py-1.5 text-xs text-[#F7FBFE] backdrop-blur transition-opacity duration-500 ${done ? 'opacity-100' : 'opacity-0'}`}>
+                {points.length} unread, in {new Set(points.map((p) => p.app)).size} different apps
+              </span>
+              <button
+                type="button"
+                onClick={replay}
+                className={`rounded-full bg-[#FFE58A] px-3 py-1.5 text-xs font-medium text-[#0F2433] transition-opacity duration-500 ${done ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+              >
+                Replay
+              </button>
+            </div>
           </div>
         </div>
       </div>

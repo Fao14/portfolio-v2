@@ -44,7 +44,8 @@ export type CaseStudy = {
     statement: string
     context: string
     evidence: Evidence
-    painPoints: { title: string; text: string }[]
+    // app: optional, the journey layout shows the pain point as a notification from this app
+    painPoints: { title: string; text: string; app?: 'tiktok' | 'whatsapp' | 'email' | 'instagram' }[]
     whyItMatters: string
     // Optional animated picture beside the statement: 'channels' = messages lost across WhatsApp, Facebook and calls
     visual?: 'channels'

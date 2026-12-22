@@ -43,10 +43,10 @@ export const fayreds: CaseStudy = {
       'People found Faith on TikTok and messaged her there. Each conversation then moved to WhatsApp or email, and Faith searched different sites by hand for deals. Trip plans, brand deals and partnership offers all arrived the same way, mixed together.',
     evidence: 'confirmed',
     painPoints: [
-      { title: 'Requests in too many places', text: 'TikTok DMs, WhatsApp and email each held part of the conversation.' },
-      { title: 'Missing details', text: 'Faith had to ask the same questions every time: dates, group size, budget.' },
-      { title: 'Three services, one inbox', text: 'A traveller, a hotel and a partner all needed a different conversation.' },
-      { title: 'Trust from a first visit', text: 'Brands and travellers want proof of her work before they get in touch.' },
+      { title: 'Requests in too many places', text: 'TikTok DMs, WhatsApp and email each held part of the conversation.', app: 'tiktok' },
+      { title: 'Missing details', text: 'Faith had to ask the same questions every time: dates, group size, budget.', app: 'whatsapp' },
+      { title: 'Three services, one inbox', text: 'A traveller, a hotel and a partner all needed a different conversation.', app: 'email' },
+      { title: 'Trust from a first visit', text: 'Brands and travellers want proof of her work before they get in touch.', app: 'instagram' },
     ],
     whyItMatters:
       'When enquiries are scattered, replies are slow and some get lost. For a creator whose work comes from her community, every lost message is a lost trip or deal.',
