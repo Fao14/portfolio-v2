@@ -13,6 +13,7 @@ export const fayreds: CaseStudy = {
     src: '/images/fayreds-hero.jpg',
     alt: 'Fayreds Travel homepage with the headline "Work with the best Travel Creator in Africa" and photos of Faith at the beach and on a jet ski',
   },
+  phonePages: ['/images/fayreds-m-home-1.jpg', '/images/fayreds-m-home-2.jpg', '/images/fayreds-m-home-3.jpg'],
   previewPages: ['/images/fayreds-hero.jpg', '/images/fayreds-services.jpg', '/images/fayreds-work.jpg', '/images/fayreds-awards.jpg'],
   theme: { accent: '#1B6D9C', soft: '#EAF4FB', dark: '#0F2433', accentText: '#1B6D9C' },
   layout: 'journey',
@@ -180,16 +181,18 @@ export const fayreds: CaseStudy = {
       {
         title: 'Made for the phone',
         text: 'Most visitors arrive from the link in Faith’s TikTok or Instagram bio, so they are on a phone. On a small screen the sections stack into one easy scroll, and the booking form comes in short parts, one question group at a time.',
-        images: [
+        phones: [
           {
-            src: '/images/fayreds-mobile.jpg',
-            alt: 'Three phone screens: the hero, the three services and the Out exploring photo grid',
+            pages: ['/images/fayreds-m-home-1.jpg', '/images/fayreds-m-home-2.jpg', '/images/fayreds-m-home-3.jpg'],
+            mode: 'scroll',
             caption: 'The home page on a phone.',
+            alt: 'The Fayreds Travel home page on a phone: the hero, the three services and the Out exploring photos',
           },
           {
-            src: '/images/fayreds-mobile-booking.jpg',
-            alt: 'Three phone screens: choosing a service, part 1 of the travel form with dates and travellers, and part 2 with stay type and interests',
-            caption: 'Booking on a phone: choose a service, then fill in the form part by part.',
+            pages: ['/images/fayreds-m-book-1.jpg', '/images/fayreds-m-book-2.jpg', '/images/fayreds-m-book-3.jpg'],
+            mode: 'slides',
+            caption: 'Booking on a phone, part by part.',
+            alt: 'Booking on a phone: choosing a service, then part 1 and part 2 of the travel consultation form',
           },
         ],
       },
@@ -221,7 +224,6 @@ export const fayreds: CaseStudy = {
 
   showcase: [
     { src: '/images/fayreds-hero.jpg', alt: 'Fayreds Travel homepage', caption: 'Homepage' },
-    { src: '/images/fayreds-mobile.jpg', alt: 'The Fayreds Travel site on three phone screens', caption: 'On a phone', wide: true },
     { src: '/images/fayreds-awards.jpg', alt: 'Awards and press section', caption: 'Awards and press', wide: true },
     { src: '/images/fayreds-a-trips.jpg', alt: 'Concept trip ideas carousel', caption: 'From the first concept: trip ideas filmed by Faith', wide: true },
   ],

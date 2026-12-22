@@ -175,6 +175,12 @@
 .pass-plane { left: 0; transition: left 1.8s cubic-bezier(0.6, 0, 0.2, 1) 0.3s; }
 .is-visible .pass-plane { left: calc(100% - 2rem); }
 .notif-in { animation: notif-in 0.6s cubic-bezier(0.2, 0.9, 0.2, 1.15) both; }
+.phone-tap { opacity: 0; animation: phone-tap 0.7s ease-out 1.8s both; }
+@keyframes phone-tap {
+  0% { opacity: 0; transform: translateX(-50%) scale(0.4); }
+  35% { opacity: 1; transform: translateX(-50%) scale(1); }
+  100% { opacity: 0; transform: translateX(-50%) scale(1.6); }
+}
 @keyframes notif-in {
   from { opacity: 0; transform: translateY(-24px) scale(0.92); }
   to { opacity: 1; transform: none; }

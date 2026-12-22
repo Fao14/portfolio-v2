@@ -32,6 +32,8 @@ export type CaseStudy = {
   route?: { from: string; fromNote: string; to: string; toNote: string }
   // Journey layout only: messages shown arriving on the phone in the hero
   feed?: string[]
+  // Optional: phone screenshots, top to bottom, scrolled on a phone in the final design section
+  phonePages?: string[]
 
   overview: {
     facts: { label: string; value: string }[]
@@ -70,6 +72,8 @@ export type CaseStudy = {
       title: string
       text: string
       images?: Image[]
+      // Phones that play the site: 'scroll' scrolls down the page, 'slides' taps through screens
+      phones?: { pages: string[]; mode?: 'scroll' | 'slides'; caption: string; alt: string }[]
       // A simple diagram: rows of boxes joined by arrows
       flow?: string[]
       // Title above the flow, and the line shown when it reaches the last step

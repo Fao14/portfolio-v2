@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { ArrowLeft, ArrowUpRight } from '../components/Icons'
 import Magnetic from '../components/Magnetic'
+import PhonePreview from '../components/PhonePreview'
 import ReadingProgress from '../components/ReadingProgress'
 import SitePreview from '../components/SitePreview'
 import SplitText from '../components/SplitText'
@@ -696,6 +697,17 @@ function Route({ study }: { study: CaseStudy }) {
 
               {step.flow && <FlowSteps steps={step.flow} title={step.flowTitle} done={step.flowDone} />}
 
+              {step.phones && (
+                <div className="reveal grid gap-10 rounded-3xl bg-[var(--soft)] px-6 py-10 sm:grid-cols-2 sm:px-10">
+                  {step.phones.map((phone) => (
+                    <figure key={phone.caption}>
+                      <PhonePreview pages={phone.pages} mode={phone.mode} alt={phone.alt} />
+                      <figcaption className="label mt-5 text-center text-grey">{phone.caption}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              )}
+
               {step.images?.map((image) => (
                 <Screen key={image.src} image={image} />
               ))}
@@ -764,8 +776,9 @@ function Highlights({ study }: { study: CaseStudy }) {
     <div className="space-y-6">
       {study.previewPages && (
         <div className="reveal rounded-3xl bg-[#0F2433] p-[4%]">
-          <div className="mx-auto max-w-5xl">
+          <div className={`mx-auto grid items-center gap-10 ${study.phonePages ? 'max-w-6xl lg:grid-cols-[1fr_260px]' : 'max-w-5xl'}`}>
             <SitePreview title={`${study.name} — Website`} pages={study.previewPages} alt={study.heroImage.alt} />
+            {study.phonePages && <PhonePreview pages={study.phonePages} alt={`${study.name} on a phone`} />}
           </div>
         </div>
       )}
