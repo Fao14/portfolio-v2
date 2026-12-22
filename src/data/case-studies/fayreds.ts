@@ -15,6 +15,9 @@ export const fayreds: CaseStudy = {
   },
   previewPages: ['/images/fayreds-hero.jpg', '/images/fayreds-services.jpg', '/images/fayreds-work.jpg', '/images/fayreds-awards.jpg'],
   theme: { accent: '#1B6D9C', soft: '#EAF4FB', dark: '#0F2433', accentText: '#1B6D9C' },
+  layout: 'journey',
+  route: { from: 'DMs', fromNote: 'TikTok, WhatsApp, email', to: 'Inbox', toNote: 'One booking flow' },
+  feed: ['Hi Faith! Can you plan our trip to Kenya?', 'Can you make a TikTok for our hotel?', 'We’d love to partner. What commission?', 'How much for 4 people?'],
 
   overview: {
     facts: [

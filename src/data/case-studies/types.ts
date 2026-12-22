@@ -25,8 +25,13 @@ export type CaseStudy = {
   // accentText: a darker shade of the accent for small text on light backgrounds
   // heroDark: show the hero screenshot on the dark colour with an accent glow, instead of on the accent
   theme: { accent: string; soft: string; dark: string; accentText?: string; heroDark?: boolean }
-  // Optional page design: 'stadium' = the sporty layout (otherwise the standard case study layout)
-  layout?: 'stadium'
+  // Optional page design: 'stadium' = the sporty layout, 'journey' = the travel and creator layout
+  // (otherwise the standard case study layout)
+  layout?: 'stadium' | 'journey'
+  // Journey layout only: the boarding pass route, from the problem to the result
+  route?: { from: string; fromNote: string; to: string; toNote: string }
+  // Journey layout only: messages shown arriving on the phone in the hero
+  feed?: string[]
 
   overview: {
     facts: { label: string; value: string }[]

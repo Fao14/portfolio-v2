@@ -169,6 +169,12 @@
 .logo-ring { animation: logo-spin 40s linear infinite; }
 
 @keyframes logo-float { 50% { transform: translateY(-10px); } }
+/* Journey case study: a dashed flight route that moves, and a plane that crosses the boarding pass */
+.route-dash { animation: route-dash 2.5s linear infinite; }
+@keyframes route-dash { to { stroke-dashoffset: -64; } }
+.pass-plane { left: 0; transition: left 1.8s cubic-bezier(0.6, 0, 0.2, 1) 0.3s; }
+.is-visible .pass-plane { left: calc(100% - 2rem); }
+
 @keyframes logo-spin { to { transform: rotate(360deg); } }
 .athlete-speed { animation: athlete-speed 0.9s ease-in-out infinite; }
 .athlete-ball { animation: athlete-bounce 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
@@ -446,6 +452,10 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .pass-plane {
+    left: calc(100% - 2rem);
   }
 
   *,
