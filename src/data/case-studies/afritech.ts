@@ -194,5 +194,5 @@ export const afritech: CaseStudy = {
       'Next, I would add stories from teams using the devices, so visitors see results, not just products.',
   },
 
-  next: { name: 'Pedni Honey', slug: 'pedni-honey', available: true },
+  next: { name: 'Fayreds Travel', slug: 'fayreds', available: true },
 }

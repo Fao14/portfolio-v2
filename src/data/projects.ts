@@ -71,4 +71,20 @@ export const projects: ProjectSummary[] = [
     accent: '#C8F135',
     hasCaseStudy: true,
   },
+  {
+    slug: 'fayreds',
+    name: 'Fayreds Travel',
+    category: 'UI/UX Design · Front-end · Travel',
+    role: 'UI/UX Designer & Developer',
+    year: '2026',
+    status: 'Live',
+    problem:
+      'A travel creator’s trip requests and brand deals were scattered across DMs, WhatsApp and email. I brought them into one booking flow.',
+    image: '/images/fayreds-hero.jpg',
+    pages: ['/images/fayreds-hero.jpg', '/images/fayreds-services.jpg', '/images/fayreds-work.jpg', '/images/fayreds-awards.jpg'],
+    tint: '#1B6D9C',
+    textColor: '#FFF9F7',
+    accent: '#FFE58A',
+    hasCaseStudy: true,
+  },
 ]
