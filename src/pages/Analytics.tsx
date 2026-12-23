@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { caseStudies } from '../data/case-studies'
 import { platformFor } from '../lib/entry-links'
+import { isIgnored, setIgnored } from '../lib/ignore-me'
 import { Link } from '../lib/router'
 
 // A private dashboard of who's visiting the portfolio. It's not linked anywhere,
@@ -63,6 +64,7 @@ export default function Analytics() {
   const [report, setReport] = useState<Report | null>(null)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+  const [ignored, setIgnoredState] = useState(isIgnored)
 
   useEffect(() => {
     document.title = 'Analytics | Faith Ouma'
@@ -92,6 +94,9 @@ export default function Analytics() {
       }
       if (!response.ok) throw new Error(body.error || `Something went wrong (${response.status})`)
       setReport(body as Report)
+      // The right password means this is Faith's device: stop counting its visits
+      setIgnored(true)
+      setIgnoredState(true)
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e))
     } finally {
@@ -191,7 +196,22 @@ export default function Analytics() {
             ← Back to site
           </Link>
         </nav>
-        <button type="button" onClick={signOut} className="label text-pink md:mt-auto md:text-left">
+        <div className="hidden md:mt-auto md:block">
+          <p className="text-xs leading-relaxed text-paper/60">
+            {ignored ? 'Your visits on this device are not counted.' : 'Your visits on this device are counted.'}
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setIgnored(!ignored)
+              setIgnoredState(!ignored)
+            }}
+            className="label mt-2 text-paper/80 underline underline-offset-4 hover:text-paper"
+          >
+            {ignored ? 'Count me again' : 'Stop counting me'}
+          </button>
+        </div>
+        <button type="button" onClick={signOut} className="label text-pink md:mt-8 md:text-left">
           Log out
         </button>
       </aside>

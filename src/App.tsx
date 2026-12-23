@@ -4,6 +4,7 @@ import Footer from './components/Footer'
 import Navbar from './components/Navbar'
 import { findCaseStudy } from './data/case-studies'
 import { isHomePath } from './lib/entry-links'
+import { isIgnored } from './lib/ignore-me'
 import { useParallax, useScrollReveal } from './lib/hooks'
 import { RouterProvider, useRouter } from './lib/router'
 import CaseStudyPage from './pages/CaseStudyPage'
@@ -63,7 +64,7 @@ export default function App() {
       {/* Vercel Web Analytics: counts visits on the live site (not in npm run dev).
           Your own visits to /analytics are left out. */}
       <VercelAnalytics
-        beforeSend={(event) => (new URL(event.url).pathname.startsWith('/analytics') ? null : event)}
+        beforeSend={(event) => (isIgnored() || new URL(event.url).pathname.startsWith('/analytics') ? null : event)}
       />
     </RouterProvider>
   )
