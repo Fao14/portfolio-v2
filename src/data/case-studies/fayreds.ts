@@ -8,7 +8,7 @@ export const fayreds: CaseStudy = {
   headline: 'Bringing a travel creator’s bookings, brand deals and partnerships under one roof.',
   intro:
     'Designing and building the website for Faith Mutune, the Kenyan travel creator behind Fayreds Travel, so every trip request, marketing enquiry and partnership offer reaches her in one place.',
-  liveUrl: 'https://fayreds.vercel.app',
+  liveUrl: 'https://fayredstravel.com',
   heroImage: {
     src: '/images/fayreds-hero.jpg',
     alt: 'Fayreds Travel homepage with the headline "Work with the best Travel Creator in Africa" and photos of Faith at the beach and on a jet ski',
